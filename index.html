@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rádio de Lunaria</title>
 <meta name="claude:search" content="Um rádio antigo de madeira, em estilo capela, que você sintoniza girando o botão até o chiado virar voz e pegar estações de uma cidade costeira fictícia. A fase da lua de hoje e uma maré calculada a partir dela mudam o que se ouve; as falas aparecem como transcrição e podem ser lidas em voz alta, com uma voz real murmurando ao fundo do programa principal, embaralhada para não se entenderem as palavras. Há também estações só de sons, como o mar, o adro e a floresta, com gravações reais e ruídos raros que surgem ao acaso. Ficção de horror no formato de programa de rádio sobrenatural.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +15,8 @@
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
-header.band{max-width:1240px;margin-inline:auto;padding-bottom:4px}
+header.band{max-width:1240px;margin-inline:auto;padding-bottom:4px;padding-top:calc(clamp(20px,3vw,40px) + env(safe-area-inset-top,0px))}
+@media(max-width:700px){header.band{padding-top:calc(20px + max(env(safe-area-inset-top,0px),24px))}}
 h1{font:400 clamp(34px,5vw,50px)/1.05 "IM Fell English",Georgia,serif;margin:0 0 6px}
 .lede{margin:0;color:var(--mut);max-width:62ch}
 main{max-width:1240px;margin-inline:auto;display:grid;gap:clamp(18px,3vw,32px);grid-template-columns:minmax(0,1fr);grid-template-areas:"sc" "ra" "tr"}
@@ -282,7 +283,7 @@ input[type=range]{width:140px;accent-color:var(--acc);height:44px}
 .box li{padding:3px 0;color:#d6d6cc}
 .box li em{color:var(--mut);font-style:normal}
 footer{max-width:1240px;margin-inline:auto;color:var(--mut);font-size:13px}
-.cred{margin-top:8px;font-size:11px}.cred summary{display:inline;cursor:pointer;list-style:none;opacity:.45;text-decoration:underline dotted}.cred summary::-webkit-details-marker{display:none}.cred p{margin:6px 0 0;opacity:.75}
+.cred{margin-top:8px;font-size:11px}.cred summary{display:inline;cursor:pointer;list-style:none;opacity:.45;text-decoration:underline dotted}.cred summary::-webkit-details-marker{display:none}.cred p{margin:6px 0 0;opacity:.75} p.cred{opacity:.55;margin:8px 0 0} .cr123{font-size:10px;opacity:.35;margin:6px 0 0;text-align:right}
 @media(prefers-reduced-motion:reduce){#beam{animation:none}}
 </style>
 </head>
@@ -389,7 +390,7 @@ footer{max-width:1240px;margin-inline:auto;color:var(--mut);font-size:13px}
      <div class="opdisp"><input id="senha" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="····" aria-label="Código"><span class="opstat" id="opstat">aguardando</span></div>
      <div class="keys" id="keys"></div>
      <p class="oplog" id="cmsg" aria-live="polite"></p>
-     <div class="row"><button class="pill" id="fechar">Fechar o arquivo</button></div>
+     <div class="row"><button class="pill" id="fechar">Fechar o arquivo</button></div><p class="cr123">créditos: 123</p>
     </div>
     <div id="fases" hidden>
      <h3 class="ch">Fases da lua</h3>
@@ -403,6 +404,7 @@ footer{max-width:1240px;margin-inline:auto;color:var(--mut);font-size:13px}
      <div class="row"><button class="pill" id="mbaixa">Próxima maré baixa</button><button class="pill" id="malta">Próxima maré alta</button><button class="pill" id="mhoje">Voltar para hoje</button></div>
     </div>
     <div id="sons" hidden><h3 class="ch">Sons de cada estação</h3><div id="sonsL"></div></div>
+    <div id="creditos" hidden><h3 class="ch">Créditos dos sons</h3><p class="note">Gravações do OpenGameArt, várias com tom, velocidade ou filtro alterados para a rádio. Gaivotas: AntumDeluge, CC BY-SA 3.0. Sino da igreja: gravação do Wikimedia Commons publicada no OpenGameArt, CC BY-SA 3.0. Sino de finados: Specter5053, CC BY-SA 3.0. Coruja: AntumDeluge, CC BY-SA 4.0. Porta de madeira: fractilegames, CC BY 3.0. Em domínio público (CC0): a voz distante do cômodo, de unfa, embaralhada e abafada; a voz no campanário, de SpliceSound, embaralhada e abafada; a voz ao fundo do Sussurros na Escuridão, uma narração de JapanYoshiTheGamer, bem abafada e distante; ondas, de jasinski; roncos submersos, de gmason; portão de ferro, de themightyglider; corvo, de zeroisnotnull; gemidos e respiração, de qubodup; ambiente fantasmagórico do OpenGameArt; coração, de bart; vento, de Bashar3A; árvore rangendo, de AntumDeluge; e, do Freesound: latidos, de SpaceJoe, SpinOpel e rvandemark; batidas na porta, de Islabonita e prueslove; bolhas, de Qvantor e KolbyRFX; arranhões, de adaws05 e naturenotesuk; madeira rangendo, de Patrick_Corra; corda rangendo, de 6polnic; portas de ferro, de kyles e MalikArsYasakani; rosnados, de Tesseract31246 e randbsoundbites; pedras na água, de thaighaudio e MarleneAyni; canto de baleia, de KEVOY e muri_kuri; gemidos, de RebekahDay e giddster; coro de lamentos, de freesound e ShangusBurger; cascalho, de Rimmer e PotatokingXII; canto da vigília, de Elmer_Tom e tullio; porta da base do farol, de flumpytripod e KrystianPawlowski; vento na torre e buzinas de nevoeiro, de SolySombraRecordings, mlppeace, JalynCatbtg e Danjocross; mecanismo, de kyles; folhas, de eqavox, lolamadeus e Nox_Sound; galhos, de burnsie289 e Yin_Yang_Jake007; pá, de TRP e JeffPearson; passos, de kyles, craigsmith, RutgerMuller e sagamusix; risadas, de SoundCollectah, Feveryfox e IENBA; uivos, de betchkal, superEGsonic e BrainClaim; buzinas de navio, de Danjocross; algo enorme, de Bikkit99 e Contant_aghony; mergulho, de qubodup; voz nas ondas, de Pennywind; sussurros, de kyles; órgão, de Beetlemuse e Scrampunk; gritos distantes, de perspektywa_tn e esmayorga; batidas no tronco, de LeavidenceDesign; pássaros noturnos, de jjbubo e Jonnosaurus; onda curta, números, bipes e caixinhas de música da estação 9, de Mick_, mugwood, therabidfrog, kwahmah_02, Flying_Deer_Fx e f-r-a-g-i-l-e; trens e estação, de FunWithSound, Garuda1982, Bansemer, Bidone, alienistcog, ZackSoundLab, keithpeter, BobMorris1, ondrosik e mpaol2023.</p></div>
     <div id="varre" hidden><h3 class="ch">Varredura automática</h3><p class="note">O rádio passa sozinho pelas estações que estão no ar esta noite e fica um tempo em cada uma. Mexer no dial ou fechar o arquivo também desliga a varredura.</p><div class="row varre"><button class="pill" id="varreB" aria-pressed="false">Ligar a varredura</button><span class="opstat" id="varreS" aria-live="polite">desligada</span></div></div>
     <div id="estilo" hidden><h3 class="ch">Gabinete do rádio</h3><p class="note">Troque a caixa do rádio. A escolha fica guardada neste aparelho.</p><div class="row"><button class="pill" data-st="orig" aria-pressed="true">Capelinha de madeira</button><button class="pill" data-st="madeira" aria-pressed="false">Madeira e dourado</button><button class="pill" data-st="preto" aria-pressed="false">Preto gasto</button></div></div>
    </div>
@@ -410,7 +412,7 @@ footer{max-width:1240px;margin-inline:auto;color:var(--mut);font-size:13px}
   </div>
  </section>
 </main>
-<footer class="band">A fase da lua é a real, calculada no seu aparelho. A maré de Lunaria é calculada a partir da lua e não serve como tábua de marés de nenhum porto real. A voz do Locutor é a do seu navegador.<details class="cred"><summary>créditos dos sons</summary><p>Gravações do OpenGameArt, várias com tom, velocidade ou filtro alterados para a rádio. Gaivotas: AntumDeluge, CC BY-SA 3.0. Sino da igreja: gravação do Wikimedia Commons publicada no OpenGameArt, CC BY-SA 3.0. Sino de finados: Specter5053, CC BY-SA 3.0. Coruja: AntumDeluge, CC BY-SA 4.0. Porta de madeira: fractilegames, CC BY 3.0. Em domínio público (CC0): a voz distante do cômodo, de unfa, embaralhada e abafada; a voz no campanário, de SpliceSound, embaralhada e abafada; a voz ao fundo do Sussurros na Escuridão, uma narração de JapanYoshiTheGamer, bem abafada e distante; ondas, de jasinski; roncos submersos, de gmason; portão de ferro, de themightyglider; corvo, de zeroisnotnull; gemidos e respiração, de qubodup; ambiente fantasmagórico do OpenGameArt; coração, de bart; vento, de Bashar3A; árvore rangendo, de AntumDeluge; e, do Freesound: latidos, de SpaceJoe, SpinOpel e rvandemark; batidas na porta, de Islabonita e prueslove; bolhas, de Qvantor e KolbyRFX; arranhões, de adaws05 e naturenotesuk; madeira rangendo, de Patrick_Corra; corda rangendo, de 6polnic; portas de ferro, de kyles e MalikArsYasakani; rosnados, de Tesseract31246 e randbsoundbites; pedras na água, de thaighaudio e MarleneAyni; canto de baleia, de KEVOY e muri_kuri; gemidos, de RebekahDay e giddster; coro de lamentos, de freesound e ShangusBurger; cascalho, de Rimmer e PotatokingXII; canto da vigília, de Elmer_Tom e tullio; porta da base do farol, de flumpytripod e KrystianPawlowski; vento na torre e buzinas de nevoeiro, de SolySombraRecordings, mlppeace, JalynCatbtg e Danjocross; mecanismo, de kyles; folhas, de eqavox, lolamadeus e Nox_Sound; galhos, de burnsie289 e Yin_Yang_Jake007; pá, de TRP e JeffPearson; passos, de kyles, craigsmith, RutgerMuller e sagamusix; risadas, de SoundCollectah, Feveryfox e IENBA; uivos, de betchkal, superEGsonic e BrainClaim; buzinas de navio, de Danjocross; algo enorme, de Bikkit99 e Contant_aghony; mergulho, de qubodup; voz nas ondas, de Pennywind; sussurros, de kyles; órgão, de Beetlemuse e Scrampunk; gritos distantes, de perspektywa_tn e esmayorga; batidas no tronco, de LeavidenceDesign; pássaros noturnos, de jjbubo e Jonnosaurus; onda curta, números, bipes e caixinhas de música da estação 9, de Mick_, mugwood, therabidfrog, kwahmah_02, Flying_Deer_Fx e f-r-a-g-i-l-e; trens e estação, de FunWithSound, Garuda1982, Bansemer, Bidone, alienistcog, ZackSoundLab, keithpeter, BobMorris1, ondrosik e mpaol2023.</p></details></footer>
+<footer class="band">A fase da lua é a real, calculada no seu aparelho. A maré de Lunaria é calculada a partir da lua e não serve como tábua de marés de nenhum porto real. A voz do Locutor é a do seu navegador.<p class="cred">Sons com atribuição: AntumDeluge (CC BY-SA 3.0 e CC BY-SA 4.0), Specter5053 (CC BY-SA 3.0), fractilegames (CC BY 3.0) e uma gravação do Wikimedia Commons (CC BY-SA 3.0).</p></footer>
 
 <script>
 {
@@ -1169,6 +1171,7 @@ requestAnimationFrame(frame);
   '1452':()=>{$('#sons').hidden=false;return 'Sons de cada estação abertos.'},
   '2210':()=>{$('#varre').hidden=false;return 'Varredura automática aberta.'},
   '4719':()=>{$('#estilo').hidden=false;return 'Gabinete do rádio aberto.'},
+  '123':()=>{$('#creditos').hidden=false;return 'Créditos dos sons abertos.'},
   '1173':()=>{X9=true;CTX=ctxAt(now());renderFound();return 'A estação 9 está no ar esta noite, em 103,3.'},
   '3117':()=>{air(byId('num'),['[Os números param. Entra outra voz, de homem, muito longe.]','Faro de la Punta, Faro de la Punta. Aquí 1173.','La niebla cerró hace horas. No vemos su luz.','Somos cinco a bordo. Contamos otra vez. Somos cinco.','Si alguien escucha, dejen la luz encendida.','Cambio.','[Chiado. A voz não volta.]'],{rate:.9,pitch:.55});return 'Um chamado antigo, em 103,3.'},
   '0952':()=>{const sc=$('#scale');if(!sc.querySelector('.mk'))for(const st of S){const m=el('span','mk');m.style.left=((st.f-87.5)/20.5*100).toFixed(2)+'%';m.title=fmtF(st.f);sc.appendChild(m)}return 'O mostrador marca onde ficam todas as estações.'},
@@ -1184,7 +1187,7 @@ requestAnimationFrame(frame);
   b.onclick=()=>{clk();if(k==='apagar')inp.value=inp.value.slice(0,-1);else if(k==='transmitir')tryCode();else if(inp.value.length<4){inp.value+=k;if(inp.value.length===4)setTimeout(tryCode,250)}};KP.appendChild(b)});
  inp.addEventListener('keydown',e=>{if(e.key==='Enter')tryCode()});inp.addEventListener('input',()=>{inp.value=inp.value.replace(/\D/g,'').slice(0,4)});
  if(matchMedia('(pointer: coarse)').matches)inp.readOnly=true;
- $('#fechar').onclick=()=>{scanStop();cofre.hidden=true;$('#fases').hidden=true;$('#sons').hidden=true;$('#varre').hidden=true;$('#estilo').hidden=true;cmsg.textContent='';LOG.length=0;lamp.classList.remove('on');TF=null};
+ $('#fechar').onclick=()=>{scanStop();cofre.hidden=true;$('#fases').hidden=true;$('#sons').hidden=true;$('#varre').hidden=true;$('#estilo').hidden=true;$('#creditos').hidden=true;cmsg.textContent='';LOG.length=0;lamp.classList.remove('on');TF=null};
  /* abrir: 5 toques rápidos na lua da cena (em até 2,5 segundos), sem nenhum sinal até dar certo */
  const SC=$('#scene'),luaG=$('#lua');let taps=[];
  SC.addEventListener('mousedown',e=>{if(e.detail>1)e.preventDefault()});
