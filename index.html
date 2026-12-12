@@ -1066,7 +1066,7 @@ function renderFound(){const ul=$('#found');ul.textContent='';const fs=S.filter(
 /* ---------- cena e leituras ---------- */
 function litPath(f,cx,cy,r){const k=Math.cos(2*Math.PI*f),rx=Math.abs(k)*r,top=cx+' '+(cy-r),bot=cx+' '+(cy+r);
  return f<.5?`M${top}A${r} ${r} 0 0 1 ${bot}A${rx} ${r} 0 0 ${k>0?0:1} ${top}Z`:`M${top}A${r} ${r} 0 0 0 ${bot}A${rx} ${r} 0 0 ${k>0?1:0} ${top}Z`}
-const LV=['Calma','Inquieta','Tensa','Lua cheia'],LV2=['A noite está calma.','A noite está um pouco inquieta.','O sinal oscila. A noite está tensa.','Nevoeiro da Lua Cheia. O sinal está instável.'];
+const LV=['Calma','Inquieta','Tensa','Lua cheia'],LV2=['A noite está calma.','A noite está um pouco inquieta.','O sinal oscila. A noite está tensa.','Nevoeiro da Lua Cheia.'];
 function days(d){const n=Math.round(d);return n<=0?'hoje':n===1?'amanhã':'em '+n+' dias'}
 function scene(){const c=CTX,m=c.m,td=c.td;
  $('#lit').setAttribute('d',litPath(m.f,440,92,64));$('#halo').setAttribute('opacity',(.3+m.il*.9).toFixed(2));$('#stars').setAttribute('opacity',(1-.7*m.il).toFixed(2));
